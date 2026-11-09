@@ -197,7 +197,38 @@
         @endif
 
     </div>
+        {{-- ========================================================= --}}
+    {{-- ESTATÍSTICA DE FUNCIONÁRIOS --}}
+    {{-- ========================================================= --}}
 
+    <div class="row">
+
+        <div class="col-12">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-bar mr-2"></i>
+                        Estatística de Funcionários por Categoria e Sexo
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div style="height: 350px;">
+                        <canvas id="funcionariosChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
     {{-- ========================================================= --}}
     {{-- ÁREA PRINCIPAL --}}
@@ -386,7 +417,76 @@
     </div>
 
 @stop
+@section('js')
 
+<script>
+    $(function () {
+
+        const ctx = document
+            .getElementById('funcionariosChart')
+            .getContext('2d');
+
+        new Chart(ctx, {
+
+            type: 'bar',
+
+            data: {
+                labels: @json($chartLabels),
+
+                datasets: [
+                    {
+                        label: 'Homens',
+                        data: @json($chartHomens),
+                        backgroundColor: 'rgba(54, 162, 235, 0.8)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Mulheres',
+                        data: @json($chartMulheres),
+                        backgroundColor: 'rgba(255, 99, 132, 0.8)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true,
+                            precision: 0
+                        },
+                        scaleLabel: {
+                            display: true,
+                            labelString: 'Número de funcionários'
+                        }
+                    }],
+
+                    xAxes: [{
+                        scaleLabel: {
+                            display: true,
+                            labelString: 'Categoria profissional'
+                        }
+                    }]
+                },
+
+                tooltips: {
+                    mode: 'index',
+                    intersect: false
+                }
+            }
+
+        });
+
+    });
+</script>
+
+@stop
 
 {{-- ============================================================= --}}
 {{-- FOOTER --}}
