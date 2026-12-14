@@ -1,4 +1,3 @@
-```php
 @extends('layouts.ptms')
 
 @section('content')
@@ -256,5 +255,90 @@
 
 </div>
 
+{{-- RESUMO SEMANAL DOS TURNOS --}}
+<div class="card mt-4">
+
+    <div class="card-header">
+        <h3 class="card-title">
+            <i class="fas fa-chart-bar"></i>
+            Resumo semanal dos turnos por técnico
+        </h3>
+    </div>
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped mb-0">
+
+                <thead>
+                    <tr class="text-center">
+                        <th>Técnico</th>
+
+                        @foreach($day as $dia)
+                            <th>
+                                {{ $dia['data']->translatedFormat('D') }}
+                                <br>
+                                {{ $dia['data']->format('d/m') }}
+                            </th>
+                        @endforeach
+
+                        <th class="bg-dark text-white">
+                            Total semanal
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach($tecnicos as $tecnico)
+
+                        @php
+                            $totalTecnico = 0;
+                        @endphp
+
+                        <tr class="text-center">
+
+                            <td class="text-left font-weight-bold">
+                                {{ $tecnico->name }}
+                                {{ $tecnico->surname }}
+                            </td>
+
+                            @foreach($day as $dia)
+
+                                @php
+                                    $quantidade = $escalas->filter(function ($escala) use ($tecnico, $dia) {
+                                        return $escala->technician_id == $tecnico->id
+                                            && \Carbon\Carbon::parse($escala->data)
+                                                ->isSameDay($dia['data']);
+                                    })->count();
+
+                                    $totalTecnico += $quantidade;
+                                @endphp
+
+                                <td>
+                                    {{ $quantidade }}
+                                </td>
+
+                            @endforeach
+
+                            <td class="font-weight-bold bg-light">
+                                {{ $totalTecnico }}
+                            </td>
+
+                        </tr>
+
+                    @endforeach
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
 @stop
-```
+

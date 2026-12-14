@@ -256,4 +256,87 @@
 
 </div>
 
+{{-- RESUMO SEMANAL DAS EMISSÕES --}}
+<div class="card mt-4">
+
+    <div class="card-header">
+        <h3 class="card-title">
+            <i class="fas fa-chart-bar"></i>
+            Resumo semanal das emissões por locutor
+        </h3>
+    </div>
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped mb-0">
+
+                <thead>
+                    <tr class="text-center">
+                        <th>Locutor</th>
+
+                        @foreach($day as $dia)
+                            <th>
+                                {{ $dia['data']->translatedFormat('D') }}
+                                <br>
+                                {{ $dia['data']->format('d/m') }}
+                            </th>
+                        @endforeach
+
+                        <th class="bg-dark text-white">
+                            Total semanal
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach($locutores as $locutor)
+
+                        @php
+                            $totalLocutor = 0;
+                        @endphp
+
+                        <tr class="text-center">
+
+                            <td class="text-left font-weight-bold">
+                                {{ $locutor->name }}
+                                {{ $locutor->surname }}
+                            </td>
+
+                            @foreach($day as $dia)
+
+                                @php
+                                    $quantidade = $escalas->filter(function ($escala) use ($locutor, $dia) {
+                                        return $escala->jornalist_id == $locutor->id
+                                            && \Carbon\Carbon::parse($escala->data)
+                                                ->isSameDay($dia['data']);
+                                    })->count();
+
+                                    $totalLocutor += $quantidade;
+                                @endphp
+
+                                <td>{{ $quantidade }}</td>
+
+                            @endforeach
+
+                            <td class="font-weight-bold bg-light">
+                                {{ $totalLocutor }}
+                            </td>
+
+                        </tr>
+
+                    @endforeach
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
 @stop

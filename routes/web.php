@@ -19,6 +19,8 @@ use App\Http\Controllers\EscalaController;
 use App\Http\Controllers\FaltaController;
 use App\Http\Controllers\FolgaController;
 use App\Http\Controllers\SubstituicaoFolgaController;
+use App\Http\Controllers\RelatorioController;
+
 #Route::get('/', function () {
  #   return view('welcome');
 #});
@@ -87,13 +89,38 @@ Route::middleware('auth', 'role:chefeTecnico')->group(function(){
 Route::middleware(['auth','role:admin'])->group(function () {
     Route::get('/user', [UserController::class, 'user'])->name('user');
     Route::post('/user', [UserController::class, 'store'])->name('store');
-});    
+});   
+
+// Edição de funcionários pelo Admin e Superadmin
+Route::middleware(['auth', 'role:admin,superadmin'])->group(function () {
+
+    // Edição de jornalistas e locutores
+    Route::get('/jornalista/{id}/editar',[JornalistController::class, 'edit'])->name('jornalist.edit');
+
+    Route::put('/jornalista/{id}/actualizar',[JornalistController::class, 'update'])->name('jornalist.update');
+
+
+    // Edição de técnicos
+    Route::get('/tecnico/{id}/editar',[TechniciansController::class, 'edit'])->name('tecnico.edit');
+
+    Route::put('/tecnico/{id}/actualizar',[TechniciansController::class, 'update'])->name('tecnico.update');
+
+});
 
 
 
 #route for authenticated users with specific roles
 Route::middleware(['auth','role:superadmin'])->group(function () {
     Route::get('/superadmin', [SuperAdminController::class, 'superAdmin'])->name('superAdmin');
+
+});
+
+// Relatórios semanais em PDF
+Route::middleware(['auth','role:chefeTecnico,chefeRedacao,chefeEmissoes,admin,superadmin'])->group(function () {
+
+    Route::get('/relatorios', [RelatorioController::class, 'index'])->name('relatorios.index');
+
+    Route::post('/relatorios/pdf', [RelatorioController::class, 'gerarPdf'])->name('relatorios.pdf');
 
 });
 

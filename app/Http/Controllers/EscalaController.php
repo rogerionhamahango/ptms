@@ -64,12 +64,22 @@ class EscalaController extends Controller
         ])
         ->get();
 
+    // Buscar todos os locutores, incluindo os que não têm emissões
+    $locutores = Jornalist::whereIn('career', [
+        'Locutor',
+        'Locutor e Jornalista'
+    ])
+    ->orderBy('name')
+    ->orderBy('surname')
+    ->get();    
+
     return view('verescala.locutores', compact(
         'startWeek',
         'endWeek',
         'day',
         'escalas',
-        'faltas'
+        'faltas',
+        'locutores'
     ));
 }
 
@@ -131,12 +141,22 @@ class EscalaController extends Controller
         ])
         ->get();
 
+        // Buscar todos os jornalistas/editores, incluindo os sem edições
+    $editores = Jornalist::whereIn('career', [
+        'Jornalista',
+        'Locutor e Jornalista'
+         ])
+            ->orderBy('name')
+            ->orderBy('surname')
+            ->get();
+
     return view('verescala.editores', compact(
         'startWeek',
         'endWeek',
         'day',
         'escalas',
-        'faltas'
+        'faltas',
+        'editores'
     ));
     }
 
@@ -182,13 +202,17 @@ class EscalaController extends Controller
             $endWeek->format('Y-m-d')
         ])
         ->get();   
-
+        // Buscar todos os técnicos, incluindo os que não têm escala
+        $tecnicos = Technicians::orderBy('name')
+            ->orderBy('surname')
+                ->get();
         return view('verescala.tecnicos', compact(
             'startWeek',
             'endWeek',
             'day',
             'escalas',
-            'faltas'
+            'faltas',
+            'tecnicos'
         ));
     }
 }

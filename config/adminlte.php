@@ -399,7 +399,7 @@ return [
 
     [
         'text' => 'Relatórios',
-        'url' => '#',
+        'url' => '/relatorios',
         'icon' => 'fas fa-fw fa-chart-bar',
     ],
 
