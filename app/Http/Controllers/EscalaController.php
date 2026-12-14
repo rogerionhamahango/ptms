@@ -42,12 +42,21 @@ class EscalaController extends Controller
     // BUSCAR ESCALAS DOS LOCUTORES
     // =====================================================
 
+    
     $escalas = EscalaLocutores::with('jornalist')
-        ->whereBetween('data', [
-            $startWeek->format('Y-m-d'),
-            $endWeek->format('Y-m-d')
+    ->whereBetween('data', [
+        $startWeek->format('Y-m-d'),
+        $endWeek->format('Y-m-d')
         ])
         ->orderBy('data')
+        ->orderByRaw("
+        (
+            split_part(escala_locutores.turno, 'h', 1)::integer * 60
+            +
+            split_part(escala_locutores.turno, 'h', 2)::integer
+        ) ASC
+        ")
+        ->orderBy('id')
         ->get();
 
     // =====================================================
@@ -67,7 +76,7 @@ class EscalaController extends Controller
     // Buscar todos os locutores, incluindo os que não têm emissões
     $locutores = Jornalist::whereIn('career', [
         'Locutor',
-        'Locutor e Jornalista'
+        'Locutor  Jornalista'
     ])
     ->orderBy('name')
     ->orderBy('surname')
@@ -116,16 +125,22 @@ class EscalaController extends Controller
     // BUSCAR EDIÇÕES DA SEMANA
     // =====================================================
 
+
     $escalas = Edicoes::with([
-            'jornalista',
-            'horario'
-        ])
-        ->whereBetween('data', [
-            $startWeek->format('Y-m-d'),
-            $endWeek->format('Y-m-d')
-        ])
-        ->orderBy('data')
-        ->get();
+        'jornalista',
+        'horario'
+    ])
+    ->join('horarios', 'edicoes.horarios_id', '=', 'horarios.id')
+    ->whereBetween('edicoes.data', [
+        $startWeek->format('Y-m-d'),
+        $endWeek->format('Y-m-d')
+    ])
+    ->select('edicoes.*')
+    ->orderBy('edicoes.data')
+    ->orderBy('horarios.horas')
+    ->orderBy('edicoes.id')
+    ->get();
+
 
     // =====================================================
     // BUSCAR FALTAS DOS JORNALISTAS DA SEMANA
@@ -144,7 +159,7 @@ class EscalaController extends Controller
         // Buscar todos os jornalistas/editores, incluindo os sem edições
     $editores = Jornalist::whereIn('career', [
         'Jornalista',
-        'Locutor e Jornalista'
+        'Locutor  Jornalista'
          ])
             ->orderBy('name')
             ->orderBy('surname')
@@ -187,13 +202,23 @@ class EscalaController extends Controller
         }
 
         // Buscar escala técnica da semana
+        
         $escalas = EscalaTecnica::with('technician')
-            ->whereBetween('data', [
-                $startWeek->format('Y-m-d'),
-                $endWeek->format('Y-m-d')
+             ->whereBetween('data', [
+             $startWeek->format('Y-m-d'),
+            $endWeek->format('Y-m-d')
             ])
             ->orderBy('data')
-            ->get();
+            ->orderByRaw("
+            (
+            split_part(escala_tecnicas.turno, 'h', 1)::integer * 60
+            +
+            split_part(escala_tecnicas.turno, 'h', 2)::integer
+         ) ASC
+         ")
+        ->orderBy('id')
+         ->get();
+
 
          // Buscar faltas dos técnicos da semana
         $faltas = Falta::where('funcionario_type', Technicians::class)

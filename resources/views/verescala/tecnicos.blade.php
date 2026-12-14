@@ -143,7 +143,7 @@
                                     @endphp
 
 
-                                    <div class="card mb-2 shadow-sm bg-dark text-white">
+                                    <div class="card mb-2 shadow-sm  text-dark rounded border">
 
                                         <div class="card-body p-2">
 

@@ -11,7 +11,7 @@ class DashboardController extends Controller
     {
         $estatisticas = [
             'Locutor' => ['Masculino' => 0, 'Feminino' => 0],
-            'Locutor e Jornalista' => ['Masculino' => 0, 'Feminino' => 0],
+            'Locutor  Jornalista' => ['Masculino' => 0, 'Feminino' => 0],
             'Jornalista' => ['Masculino' => 0, 'Feminino' => 0],
             'Técnicos' => ['Masculino' => 0, 'Feminino' => 0],
         ];

@@ -49,7 +49,7 @@ class JornalistController extends Controller
     {
         $filtros = $request->validate([
             'search' => 'nullable|string|max:100',
-            'career' => 'nullable|in:Locutor,Jornalista,Locutor e Jornalista',
+            'career' => 'nullable|in:Locutor,Jornalista,Locutor  Jornalista',
             'gender' => 'nullable|in:Femenino,Masculino,Outro',
             'allocation' => 'nullable|string|max:35',
             'per_page' => 'nullable|in:15,25,50,100',

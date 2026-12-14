@@ -111,7 +111,7 @@ class RelatorioController extends Controller
 
             $funcionarios = Jornalist::whereIn('career', [
                 'Locutor',
-                'Locutor e Jornalista',
+                'Locutor  Jornalista',
             ])
                 ->orderBy('name')
                 ->orderBy('surname')

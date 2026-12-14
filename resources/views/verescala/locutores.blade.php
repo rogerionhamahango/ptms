@@ -143,7 +143,7 @@
 
                                     <div class="card mb-2 shadow-sm">
 
-                                        <div class="card-body p-2 bg-green text-white">
+                                        <div class="card-body p-2  text-dark rounded border">
 
                                             {{-- TURNO --}}
                                             <div class="font-weight-bold">

@@ -68,12 +68,14 @@
                 <label for="data">Data</label>
 
                 <input
-                    type="date"
+                    type="text"
                     name="data"
                     id="data"
-                    class="form-control"
+                    class="form-control js-date"
                     value="{{ old('data') }}"
                     required
+                    placeholder="dd/mm/aaaa"
+                    autocomplete="off"
                 >
             </div>
 

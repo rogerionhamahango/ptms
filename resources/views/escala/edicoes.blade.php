@@ -124,6 +124,10 @@
                     class="form-control"
                     value="{{ old('data') }}"
                     required
+
+                    
+                    placeholder="dd/mm/aaaa"
+                    autocomplete="off">
                 >
             </div>
 

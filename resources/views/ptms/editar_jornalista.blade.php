@@ -80,11 +80,13 @@
 
             <div class="form-group">
                 <label>Data de admissão</label>
-                <input type="date"
-                       name="admin_date"
-                       class="form-control"
-                       value="{{ old('admin_date', $jornalist->admin_date->format('Y-m-d')) }}"
-                       required>
+                <input type="text"
+                    name="admin_date"
+                    class="form-control js-date"
+                    value="{{ old('admin_date', $jornalist->admin_date->format('Y-m-d')) }}"
+                    placeholder="dd/mm/aaaa"
+                    autocomplete="off"
+                    required>
             </div>
 
             <div class="form-group">

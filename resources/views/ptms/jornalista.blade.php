@@ -57,9 +57,9 @@
                             @selected(request('career') == 'Jornalista')>
                             Jornalista
                         </option>
-                        <option value="Locutor e Jornalista"
-                            @selected(request('career') == 'Locutor e Jornalista')>
-                            Locutor e Jornalista
+                        <option value="Locutor  Jornalista"
+                            @selected(request('career') == 'Locutor  Jornalista')>
+                            Locutor  Jornalista
                         </option>
                     </select>
                 </div>
@@ -68,8 +68,8 @@
                     <label>Género</label>
                     <select name="gender" class="form-control">
                         <option value="">Todos</option>
-                        <option value="Femenino"
-                            @selected(request('gender') == 'Femenino')>
+                        <option value="Feminino"
+                            @selected(request('gender') == 'Feminino')>
                             Feminino
                         </option>
                         <option value="Masculino"
@@ -107,7 +107,7 @@
                     <select name="per_page" class="form-control">
                         @foreach([15, 25, 50, 100] as $quantidade)
                             <option value="{{ $quantidade }}"
-                                @selected(request('per_page', 15) == $quantidade)>
+                                @selected(request('per_page', 15))== $quantidade)>
                                 {{ $quantidade }}
                             </option>
                         @endforeach

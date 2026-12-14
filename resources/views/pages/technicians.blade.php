@@ -25,7 +25,7 @@
                     <div class="form-group">
                     <select class="form-control select2" name="gender" style="width: 100%;">
                     <option selected="selected">Genero</option>
-                    <option value="Femenino">Femenino</option>
+                    <option value="Feminino">Feminino</option>
                     <option value="Masculino">Masculino</option>
                     <option value="Outro">Outro</option>
                   </select>
@@ -37,9 +37,13 @@
                   </div>
 
                   <div class="form-group">
-                    <label for="exampleInputPassword1">Data de ingresso</label>
-                    <input type="date" name="admin_date" class="form-control" id="exampleInputPassword1">
-                  </div>
+                    <label>Data de ingresso</label>
+                    <input type="text"
+                        name="admin_date"
+                        class="form-control js-date"
+                        placeholder="dd/mm/aaaa"
+                        autocomplete="off">
+                    </div>
 
                   <div class="form-group">
                     <label for="exampleInputPassword1">Categoria</label>
